@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlpSoftAdminPaneli.Mobile.MainPage"
+             Title="AlpSoft Admin Panel">
+
+    <Grid Padding="16" RowDefinitions="Auto,*">
+        <VerticalStackLayout Spacing="10">
+            <Label Text="Lisans Gönder"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="EmailEntry"
+                   Keyboard="Email"
+                   Placeholder="E-posta" />
+
+            <Entry x:Name="UserCountEntry"
+                   Keyboard="Numeric"
+                   Placeholder="Kullanıcı sayısı" />
+
+            <Picker x:Name="PeriodPicker"
+                    Title="Lisans süresi"
+                    SelectedIndex="0">
+                <Picker.Items>
+                    <x:String>12 Ay</x:String>
+                    <x:String>24 Ay</x:String>
+                    <x:String>36 Ay</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Picker x:Name="AppTypePicker"
+                    Title="Uygulama Tipi"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="OnAppTypeChanged">
+                <Picker.Items>
+                    <x:String>Uygulama Lisansı</x:String>
+                    <x:String>Stok Takibi Lisansı</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button x:Name="SendButton"
+                        Text="Gönder"
+                        Clicked="OnSendClicked"
+                        HorizontalOptions="FillAndExpand" />
+                <Button Text="Yenile"
+                        Clicked="OnRefreshClicked"
+                        HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="StatusLabel"
+                   FontAttributes="Bold"
+                   TextColor="Gray"
+                   Text="Hazır" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        Margin="0,12,0,0"
+                        ItemsSource="{Binding Licenses}">
+            <CollectionView.EmptyView>
+                <Label Text="Kayıt yok"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,20,0,0" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,4"
+                           Padding="10"
+                           BorderColor="#DDDDDD"
+                           CornerRadius="10">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding LicenseKey}" FontAttributes="Bold" />
+                            <Label Text="{Binding Email}" FontSize="12" />
+                            <Label FontSize="12">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Kullanıcı: " />
+                                        <Span Text="{Binding UserCount}" />
+                                        <Span Text=" | Bitiş: " />
+                                        <Span Text="{Binding ExpireDate, StringFormat='{0:dd.MM.yyyy}'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
